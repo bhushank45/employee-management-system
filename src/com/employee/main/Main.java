@@ -19,11 +19,31 @@ public class Main {
 
         System.out.println("*** Employee Management System ***");
 
+        System.out.println("\n--- Welcome ---");
+        System.out.println("1. Login");
+        System.out.println("0. Exit");
+        System.out.print("Enter choice: ");
+        int startChoice = sc.nextInt();
+        sc.nextLine();
+
+        if (startChoice == 0) {
+            System.out.println("Goodbye!");
+            sc.close();
+            return;
+        }
+
+        if (startChoice != 1) {
+            System.out.println("Invalid choice. Exiting...");
+            sc.close();
+            return;
+        }
+
         //login
-        System.out.print("Admin Email: ");
+        System.out.println("\n---Admin Login---");
+        System.out.print("Email: ");
         String adminEmail = sc.nextLine().trim();
 
-        System.out.print("Admin Password: ");
+        System.out.print("Password: ");
         String adminPassword = sc.nextLine().trim();
 
         if (!adminDAO.login(adminEmail, adminPassword)) {
