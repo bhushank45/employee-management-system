@@ -1,0 +1,46 @@
+# Java build output
+out/
+target/
+build/
+bin/
+*.class
+
+# IntelliJ IDEA
+.idea/shelf/
+.idea/workspace.xml
+.idea/httpRequests/
+.idea/dataSources/
+*.iml
+
+# Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.springBeans
+.sts4-cache/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# VS Code
+.vscode/
+
+# Kotlin/Gradle local state
+.kotlin/
+.gradle/
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# OS-generated files
+.DS_Store
+Thumbs.db
