@@ -1,5 +1,6 @@
 package com.employee.model;
 
+import java.math.BigDecimal;
 import java.sql.Date;
 
 public class Employee {
@@ -9,7 +10,7 @@ public class Employee {
     private String phone;
     private String department;
     private String designation;
-    private double salary;
+    private BigDecimal salary;
     private Date joiningDate;
 
 
@@ -17,7 +18,7 @@ public class Employee {
     }
 
     public Employee(int empId, String empName, String email, String phone, String department,
-                    String designation, double salary, Date joiningDate) {
+                    String designation, BigDecimal salary, Date joiningDate) {
         this.empId = empId;
         this.empName = empName;
         this.email = email;
@@ -76,11 +77,11 @@ public class Employee {
         this.designation = designation;
     }
 
-    public double getSalary() {
+    public BigDecimal getSalary() {
         return salary;
     }
 
-    public void setSalary(double salary) {
+    public void setSalary(BigDecimal salary) {
         this.salary = salary;
     }
 
