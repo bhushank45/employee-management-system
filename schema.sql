@@ -23,4 +23,5 @@ CREATE TABLE employees (
     joining_date DATE DEFAULT (CURRENT_DATE)
 );
 
-select * from  employees;
+show tables;
+select * from employees;
