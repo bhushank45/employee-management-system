@@ -5,6 +5,8 @@ public class Admin {
     private String email;
     private String password;
 
+    public Admin() {}
+
     public Admin(int id, String email, String password) {
         this.id = id;
         this.email = email;
