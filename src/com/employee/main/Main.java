@@ -12,6 +12,17 @@ import java.util.Scanner;
 
 public class Main {
 
+    private static int readInt(Scanner sc) {
+        while (!sc.hasNextInt()) {
+            System.out.print("Please enter a valid number: ");
+            sc.next();
+        }
+
+        int number = sc.nextInt();
+        sc.nextLine();
+        return number;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         AdminDAO adminDAO = new AdminDAOImpl();
@@ -23,8 +34,7 @@ public class Main {
         System.out.println("1. Login");
         System.out.println("0. Exit");
         System.out.print("Enter choice: ");
-        int startChoice = sc.nextInt();
-        sc.nextLine();
+        int startChoice = readInt(sc);
 
         if (startChoice == 0) {
             System.out.println("Goodbye!");
@@ -65,8 +75,7 @@ public class Main {
             System.out.println("6. Delete Employee");
             System.out.println("0. Exit");
             System.out.print("Enter choice: ");
-            choice = sc.nextInt();
-            sc.nextLine();
+            choice = readInt(sc);
 
             switch (choice) {
                 case 1 -> {
@@ -116,8 +125,7 @@ public class Main {
                 }
                 case 3 -> {
                     System.out.print("Enter Employee ID: ");
-                    int id = sc.nextInt();
-                    sc.nextLine();
+                    int id = readInt(sc);
                     Employee e = employeeDAO.getEmployeeById(id);
                     if (e != null) {
                         System.out.println(e.getEmpId() + " | " + e.getEmpName() + " | " + e.getEmail() +
@@ -141,8 +149,7 @@ public class Main {
                 }
                 case 5 -> {
                     System.out.print("Enter Employee ID to update: ");
-                    int id = sc.nextInt();
-                    sc.nextLine();
+                    int id = readInt(sc);
                     Employee emp = employeeDAO.getEmployeeById(id);
                     if (emp == null) {
                         System.out.println("Employee not found with this id" +id);
@@ -176,8 +183,7 @@ public class Main {
                 }
                 case 6 -> {
                     System.out.print("Enter Employee ID to delete: ");
-                    int id = sc.nextInt();
-                    sc.nextLine();
+                    int id = readInt(sc);
                     if (employeeDAO.deleteEmployee(id)) {
                         System.out.println("Employee deleted!");
                     } else {
